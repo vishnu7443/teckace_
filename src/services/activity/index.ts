@@ -1,0 +1,18 @@
+export {
+  adminAdjustTeamScore,
+  adminCommitImportDrafts,
+  adminDeleteSubmissionEntry,
+  adminEvaluateActivitySubmission,
+  adminGradeChallengeSubmission,
+  adminPruneOldSubmissions,
+  adminSetActivityPublished,
+  adminUpsertActivity,
+  fetchAdminActivitiesWorkspace,
+  fetchAdminGradingQueue,
+  fetchAdminScoringLedger,
+  fetchTeamActivities,
+  fetchTeamActivityDetail,
+  generateOptionalAiDraftsClient,
+  parseImportDocumentFile,
+  saveOrSubmitActivity,
+} from './activityService';

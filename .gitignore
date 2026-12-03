@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Production builds & Vite cache
+dist/
+dist-ssr/
+.vite/
+
+# Test & coverage outputs
+coverage/
+playwright-report/
+test-results/
+
+# Environment & local secrets (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+*.local
+!.env.example
+
+# Supabase local ephemeral state (Phase 2+)
+supabase/.branches/
+supabase/.temp/
+
+# Local standalone PostgreSQL PGlite persistence & runtime files
+data/
+.tekace-pg/
+
+# Editor / OS artifacts
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

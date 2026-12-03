@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+/*
+ * TEKACE Event Engine — Google Sans & Botanical Studio Design System
+ * Inspired by warm alabaster paper, deep obsidian forest green, and soft
+ * meadow sage accents tailored cleanly for focused student UX.
+ */
+@theme {
+  --color-brand-400: #23402c;
+  --color-brand-500: #182b1e;
+  --color-brand-600: #101d14;
+
+  --color-accent-400: #3a6b42;
+  --color-accent-500: #285232;
+
+  --color-sage-100: #e7f3df;
+  --color-sage-200: #cde6bc;
+  --color-sage-300: #9fd184;
+
+  --color-gold-500: #b58d3d;
+
+  --color-surface-950: #f6f4ef;
+  --color-surface-900: #fcfbf8;
+  --color-surface-850: #eef2ea;
+  --color-surface-800: #dce0d8;
+  --color-surface-700: #bec7ba;
+
+  --color-ink-50: #182b1e;
+  --color-ink-200: #334237;
+  --color-ink-400: #5d6a60;
+  --color-ink-500: #7c877f;
+
+  --color-status-success: #165b33;
+  --color-status-warning: #9a6700;
+  --color-status-danger: #9f2727;
+  --color-status-info: #234932;
+
+  --color-code-bg: #142119;
+  --color-code-border: #273b2d;
+  --color-code-ink: #eaf1eb;
+
+  --font-sans:
+    'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --font-mono:
+    'Google Sans Code', 'Google Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-surface-950);
+    color: var(--color-ink-50);
+    font-family: var(--font-sans);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+.studio-hero-wash {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      65% 95% at 88% 12%,
+      rgba(159, 209, 132, 0.58) 0%,
+      rgba(205, 230, 188, 0.34) 48%,
+      rgba(246, 244, 239, 0) 85%
+    ),
+    radial-gradient(45% 65% at 64% 6%, rgba(141, 200, 114, 0.32) 0%, rgba(246, 244, 239, 0) 78%),
+    var(--color-surface-950);
+}
+
+.studio-halftone {
+  background-image: radial-gradient(rgba(93, 152, 74, 0.42) 1.35px, transparent 1.35px);
+  background-size: 9px 9px;
+}
+
+/* Kinetic motion primitives adapted cleanly from claude-animation-skills choreography */
+@keyframes sim-draw-path {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sim-pop-overshoot {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sim-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes sim-shake-alert {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.sim-draw-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: sim-draw-path 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sim-pop-overshoot {
+  animation: sim-pop-overshoot 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.sim-pulse-ring {
+  animation: sim-pulse-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.sim-shake-alert {
+  animation: sim-shake-alert 0.28s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-draw-path,
+  .sim-pop-overshoot,
+  .sim-pulse-ring,
+  .sim-shake-alert {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
